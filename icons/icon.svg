@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#19352e" />
+      <stop offset="100%" stop-color="#0c1916" />
+    </radialGradient>
+    <radialGradient id="gold" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f0c97f" />
+      <stop offset="100%" stop-color="#b9812e" />
+    </radialGradient>
+    <radialGradient id="label" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#df5a68" />
+      <stop offset="100%" stop-color="#9e2432" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#gold)" stroke-width="6" opacity="0.45" />
+  <!-- Vinyl disc -->
+  <circle cx="256" cy="256" r="176" fill="#0d1312" stroke="#2d3b36" stroke-width="4" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#25312d" stroke-width="2" />
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#2b3833" stroke-width="2" />
+  <circle cx="256" cy="256" r="114" fill="none" stroke="#232f2b" stroke-width="2" />
+  <!-- Vinyl sheen -->
+  <path d="M126 144 A176 176 0 0 1 256 80 L256 174 A82 82 0 0 0 194 202 Z" fill="#ffffff" opacity="0.06" />
+  <path d="M386 368 A176 176 0 0 1 256 432 L256 338 A82 82 0 0 0 318 310 Z" fill="#ffffff" opacity="0.05" />
+  <!-- Gold outer ring -->
+  <circle cx="256" cy="256" r="82" fill="none" stroke="url(#gold)" stroke-width="5" />
+  <!-- Cranberry center label -->
+  <circle cx="256" cy="256" r="78" fill="url(#label)" />
+  <!-- Subtle star sparkle -->
+  <path d="M256 196 L262 212 L278 218 L262 224 L256 240 L250 224 L234 218 L250 212 Z" fill="#f5eee0" opacity="0.92" />
+  <!-- Spindle hole -->
+  <circle cx="256" cy="256" r="18" fill="#0c1916" stroke="url(#gold)" stroke-width="3" />
+</svg>

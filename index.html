@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ChartSpin — UK Song Release Year &amp; Trivia Quiz</title>
+  <meta name="description" content="Master UK song release years and chart trivia with spaced repetition, interactive timeline duels, and festive Christmas classics." />
+  <meta name="theme-color" content="#0c1916" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChartSpin" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button type="button" class="brand" id="brand-home" aria-label="Go to ChartSpin home">
+      <span class="brand-disc" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">ChartSpin</span>
+        <span class="brand-sub">UK Release Quiz</span>
+      </span>
+    </button>
+
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button type="button" class="nav-tab active" data-view="home">Play</button>
+      <button type="button" class="nav-tab" data-view="study">Study Deck</button>
+      <button type="button" class="nav-tab" data-view="packs">Packs</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn active" id="toggle-autoplay" title="Toggle auto-play previews" aria-label="Toggle auto-play audio previews">🎧</button>
+      <button type="button" class="icon-btn active" id="toggle-snow" title="Toggle snow" aria-label="Toggle snow effect">❄️</button>
+      <button type="button" class="icon-btn active" id="toggle-sound" title="Toggle sound" aria-label="Toggle sound effects">🔊</button>
+      <button type="button" class="icon-btn" id="toggle-theme" title="Toggle theme" aria-label="Toggle light or dark theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Quiz setup">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="eyebrow" id="active-pack-eyebrow">🎄 Active Pack · UK Christmas Classics</span>
+          <h1 class="hero-title">Remember the <em>exact year</em> Britain first heard every hit.</h1>
+          <p class="hero-desc">
+            Train your ear for UK release dates, notorious US-to-UK chart delays, Christmas #1 battles, and the stories that make each year stick — powered by lightweight spaced repetition.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="btn-start-quiz">▶ Start Quiz Session</button>
+            <button type="button" class="btn btn-gold" id="btn-review-due">↻ Review Due (<span id="due-count-btn">0</span>)</button>
+            <button type="button" class="btn btn-ghost" id="btn-go-study">Browse Timeline</button>
+          </div>
+        </div>
+
+        <aside class="progress-card" aria-label="Your mastery stats">
+          <div class="stat-ring-row">
+            <div class="mastery-ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                <circle class="ring-fg" id="mastery-ring-fg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+              </svg>
+              <div class="mastery-ring-label">
+                <strong id="mastery-pct">0%</strong>
+                <span>Mastered</span>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin:0 0 0.2rem;font-family:var(--font-display);font-size:1.25rem;">Your Vinyl Shelf</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);line-height:1.45;" id="shelf-summary">
+                0 of 115 songs mastered. Missed years bounce back sooner!
+              </p>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="val" id="stat-due">0</div>
+              <div class="lbl">Due for review</div>
+            </div>
+            <div class="mini-stat">
+              <div class="val" id="stat-accuracy">—</div>
+              <div class="lbl">Exact accuracy</div>
+            </div>
+            <div class="mini-stat">
+              <div class="val" id="stat-streak">0</div>
+              <div class="lbl">Best streak</div>
+            </div>
+            <div class="mini-stat">
+              <div class="val" id="stat-sessions">0</div>
+              <div class="lbl">Sessions done</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <h2>Choose Quiz Mode</h2>
+        <p>Mix modes for the strongest year recall</p>
+      </div>
+
+      <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Quiz modes">
+        <button type="button" class="mode-card selected" data-mode="mixed">
+          <span class="mode-icon">🔀</span>
+          <h3>Mixed Session</h3>
+          <p>Blends timeline sliders, multiple choice, earlier/later duels, and UK chart trivia.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="slider">
+          <span class="mode-icon">🎚️</span>
+          <h3>Pin the Year</h3>
+          <p>Slide or type the exact UK release year (1940–2026) and see how close you landed.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="choice">
+          <span class="mode-icon">🎯</span>
+          <h3>Year Sprint</h3>
+          <p>Fast 4-choice quiz with sneaky distractors — including US release-year traps.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="duel">
+          <span class="mode-icon">⚖️</span>
+          <h3>Earlier or Later?</h3>
+          <p>Two songs go head-to-head. Decide which came first in the UK (or Same Year!).</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="trivia">
+          <span class="mode-icon">🏆</span>
+          <h3>Trivia Blitz</h3>
+          <p>Chart #1 battles, John Lewis ad covers, blockers, and record-breaking streaks.</p>
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="decade-filters">
+          <span class="filter-label">Era</span>
+          <button type="button" class="chip active" data-decade="all">All Years</button>
+          <button type="button" class="chip" data-decade="vintage">40s–60s</button>
+          <button type="button" class="chip" data-decade="70s">1970s</button>
+          <button type="button" class="chip" data-decade="80s">1980s</button>
+          <button type="button" class="chip" data-decade="90s">1990s</button>
+          <button type="button" class="chip" data-decade="00s">2000s</button>
+          <button type="button" class="chip" data-decade="10s+">2010s–20s</button>
+        </div>
+
+        <div class="filter-group" id="focus-filters">
+          <span class="filter-label">Focus</span>
+          <button type="button" class="chip active" data-focus="all">Everything</button>
+          <button type="button" class="chip" data-focus="xmas-no1">Xmas #1s</button>
+          <button type="button" class="chip" data-focus="uk-us-trap">UK/US Traps</button>
+          <button type="button" class="chip" data-focus="missed">Needs Practice</button>
+        </div>
+
+        <div class="filter-group" id="length-filters">
+          <span class="filter-label">Length</span>
+          <button type="button" class="chip" data-length="5">5</button>
+          <button type="button" class="chip active" data-length="10">10</button>
+          <button type="button" class="chip" data-length="15">15</button>
+          <button type="button" class="chip" data-length="25">25</button>
+        </div>
+      </div>
+
+      <p style="margin:0.75rem 0 0;font-size:0.84rem;color:var(--text-dim);" id="pool-count-note">
+        Ready with 115 songs in this selection.
+      </p>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="view" aria-label="Active quiz">
+      <div class="quiz-topbar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-quit-quiz">← Quit</button>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="quiz-counter">Question 1 / 10</span>
+            <span id="quiz-score-live">Exact: 0 · Streak: 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill" style="width:10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-stage-container"></div>
+    </section>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
+    <section id="view-summary" class="view" aria-label="Session summary"></section>
+
+    <!-- ==================== STUDY DECK VIEW ==================== -->
+    <section id="view-study" class="view" aria-label="Study timeline and flashcards">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Timeline Study Deck</h2>
+          <p>Browse every song chronologically, hide years to self-test, and click any card for trivia &amp; memory hooks.</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="btn-open-add-song">+ Add Song</button>
+      </div>
+
+      <div class="study-controls">
+        <input type="search" id="study-search" class="search-input" placeholder="Search title, artist, year, or trivia…" aria-label="Search songs" />
+        <div class="filter-group">
+          <button type="button" class="chip active" id="btn-study-all" data-smode="all">All</button>
+          <button type="button" class="chip" data-smode="xmas-no1">Xmas #1s</button>
+          <button type="button" class="chip" data-smode="uk-us-trap">UK/US Traps</button>
+          <button type="button" class="chip" data-smode="needs-work">Needs Work</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-hide-years">👁 Hide Years</button>
+      </div>
+
+      <div id="study-timeline"></div>
+    </section>
+
+    <!-- ==================== PACKS VIEW ==================== -->
+    <section id="view-packs" class="view" aria-label="Music packs and data management">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2>Music Packs</h2>
+          <p>Built to expand beyond Christmas music — add your own songs or import/export custom JSON packs anytime.</p>
+        </div>
+      </div>
+
+      <div class="pack-grid" id="pack-grid"></div>
+
+      <div class="section-head" style="margin-top:2rem;">
+        <h2>Manage Your Collection</h2>
+        <p>Everything saves locally in your browser</p>
+      </div>
+
+      <div class="filter-bar" style="margin-top:0;">
+        <div class="filter-group">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-packs-add-song">+ Add Custom Song</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-export-json">Export Pack JSON</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress" style="color:var(--cranberry);">Reset Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADD SONG MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-add-song" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-add-title">Add Custom UK Song</h3>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="form-add-song">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="song-in-title">Song Title *</label>
+            <input id="song-in-title" required placeholder="e.g. Little Donkey" />
+          </div>
+          <div class="form-field full">
+            <label for="song-in-artist">Artist *</label>
+            <input id="song-in-artist" required placeholder="e.g. Nina &amp; Frederik" />
+          </div>
+          <div class="form-field">
+            <label for="song-in-year">UK Release Year *</label>
+            <input id="song-in-year" type="number" min="1900" max="2030" required placeholder="1959" />
+          </div>
+          <div class="form-field">
+            <label for="song-in-peak">UK Chart Peak</label>
+            <input id="song-in-peak" type="number" min="1" max="100" placeholder="e.g. 3" />
+          </div>
+          <div class="form-field">
+            <label for="song-in-alt">Alt / US Year (optional)</label>
+            <input id="song-in-alt" type="number" min="1900" max="2030" placeholder="e.g. 1958" />
+          </div>
+          <div class="form-field" style="justify-content:flex-end;">
+            <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;padding:0.55rem 0;">
+              <input id="song-in-no1" type="checkbox" /> UK Christmas #1
+            </label>
+          </div>
+          <div class="form-field full">
+            <label for="song-in-trivia">Related Trivia</label>
+            <textarea id="song-in-trivia" rows="2" placeholder="Fun story, chart battle, or UK/US release note…"></textarea>
+          </div>
+          <div class="form-field full">
+            <label for="song-in-hook">Memory Hook (optional)</label>
+            <input id="song-in-hook" placeholder="Short clue linking it to the year…" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.65rem;margin-top:1.25rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save to Pack</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/songs.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

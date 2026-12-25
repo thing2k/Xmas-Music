@@ -1,0 +1,32 @@
+{
+  "name": "ChartSpin — UK Song Release Year & Trivia Quiz",
+  "short_name": "ChartSpin",
+  "description": "Quiz yourself on UK song release years, every UK Christmas #1 (1952–2026), and chart trivia with 30-second audio previews.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1916",
+  "theme_color": "#0c1916",
+  "categories": ["music", "games", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
